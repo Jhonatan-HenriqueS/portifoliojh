@@ -1487,35 +1487,42 @@ img {
   }
 
   .orbital-card {
-    max-width: 52vw;
-    opacity: 0.46;
-  }
-
-  .orbital-card-dashboard-financeiro,
-  .orbital-card-eseo-tecnologia {
-    display: none;
+    max-width: 62vw;
+    opacity: 0.5;
   }
 
   .orbital-card-pit-stop {
-    top: 13% !important;
-    left: -3% !important;
-    width: 10.5rem !important;
+    top: 18% !important;
+    left: -7% !important;
+    width: 9.6rem !important;
+  }
+
+  .orbital-card-dashboard-financeiro {
+    top: 14% !important;
+    left: 58% !important;
+    width: 16rem !important;
   }
 
   .orbital-card-lumen-tasks {
-    top: 62% !important;
-    left: 50% !important;
-    width: 18rem !important;
+    top: 69% !important;
+    left: 56% !important;
+    width: 16.5rem !important;
+  }
+
+  .orbital-card-eseo-tecnologia {
+    top: 69% !important;
+    left: -21% !important;
+    width: 17.5rem !important;
   }
 
   .orbital-card-jhovy-restaurantes {
-    top: 20% !important;
-    left: 58% !important;
-    width: 17rem !important;
+    top: 39% !important;
+    left: 52% !important;
+    width: 16rem !important;
   }
 
   .scroll-cue {
-    display: none;
+    bottom: 6rem;
   }
 
   .projects-intro,
@@ -1540,25 +1547,54 @@ img {
   }
 
   .scatter-gallery {
-    display: grid;
-    min-height: auto;
-    gap: 1rem;
+    display: block;
+    min-height: clamp(34rem, 118vw, 42rem);
+    overflow: visible;
   }
 
   .scatter-card {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    width: 100%;
-    transform: none;
-    opacity: 1;
+    position: absolute;
   }
 
   .scatter-card-1 {
-    width: min(17rem, 86vw);
-    justify-self: center;
+    top: 0;
+    left: 2%;
+    z-index: 5;
+    width: clamp(8.8rem, 38vw, 11.25rem);
+    transform: rotate(-5deg);
+  }
+
+  .scatter-card-2 {
+    top: 19%;
+    left: 5%;
+    z-index: 2;
+    width: min(27rem, 90vw);
+    transform: rotate(4deg);
+  }
+
+  .scatter-card-3 {
+    top: 52%;
+    right: -7%;
+    z-index: 4;
+    width: min(27rem, 88vw);
+    transform: rotate(-3deg);
+  }
+
+  .scatter-card-4 {
+    top: 43%;
+    left: -15%;
+    z-index: 1;
+    width: min(25rem, 80vw);
+    transform: rotate(5deg);
+    opacity: 0.72;
+  }
+
+  .scatter-card-5 {
+    top: 29%;
+    left: 30%;
+    z-index: 3;
+    width: min(25rem, 78vw);
+    transform: rotate(-1deg);
   }
 
   .background-thumbs {
@@ -1570,26 +1606,29 @@ img {
   }
 
   .trajectory-section {
-    min-height: auto;
+    min-height: 120svh;
     padding-top: 5.5rem;
   }
 
   .trajectory-motion {
-    height: auto;
-    margin-top: 2rem;
-    overflow: visible;
+    height: 100svh;
+    margin-top: 0;
+    overflow: hidden;
   }
 
   .trajectory-track {
-    display: grid;
-    width: 100%;
+    display: flex;
+    width: max-content;
     gap: 1rem;
-    padding: 0;
+    padding: 0 2rem 0 0;
   }
 
-  .trajectory-card,
+  .trajectory-card {
+    width: min(31rem, 82vw);
+  }
+
   .trajectory-phone {
-    width: 100%;
+    width: min(15rem, 54vw);
   }
 
   .systems-grid,
@@ -1603,24 +1642,53 @@ img {
   }
 
   .final-mural {
-    display: grid;
-    min-height: auto;
-    gap: 1rem;
+    display: block;
+    min-height: clamp(36rem, 122vw, 47rem);
+    overflow: visible;
   }
 
   .final-card {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    width: 100%;
-    transform: none;
+    position: absolute;
   }
 
   .final-card-1 {
-    width: min(17rem, 86vw);
-    justify-self: center;
+    top: 0;
+    left: 2%;
+    z-index: 5;
+    width: clamp(9rem, 38vw, 12rem);
+    transform: rotate(-4deg);
+  }
+
+  .final-card-2 {
+    top: 18%;
+    left: 5%;
+    z-index: 2;
+    width: min(27rem, 90vw);
+    transform: rotate(3deg);
+  }
+
+  .final-card-3 {
+    top: 50%;
+    right: -7%;
+    z-index: 4;
+    width: min(28rem, 88vw);
+    transform: rotate(-3deg);
+  }
+
+  .final-card-4 {
+    top: 42%;
+    left: -15%;
+    z-index: 1;
+    width: min(25rem, 80vw);
+    transform: rotate(4deg);
+  }
+
+  .final-card-5 {
+    top: 28%;
+    left: 30%;
+    z-index: 3;
+    width: min(25rem, 78vw);
+    transform: rotate(-1deg);
   }
 
   .site-footer {

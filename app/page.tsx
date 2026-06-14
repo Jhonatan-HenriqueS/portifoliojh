@@ -258,6 +258,7 @@ export default function Home() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
+      const isCompact = window.matchMedia("(max-width: 760px)").matches;
       const orbit = gsap.utils.toArray<HTMLElement>(".orbital-card");
 
       gsap.from(orbit, {
@@ -269,8 +270,15 @@ export default function Home() {
         ease: "power3.out",
       });
 
-      if (window.matchMedia("(min-width: 761px)").matches) {
-        const orbitTargets = [
+      const orbitTargets = isCompact
+        ? [
+          { x: -56, y: 92, scale: 1.08, rotate: -1, opacity: 0.82 },
+          { x: -82, y: 132, scale: 0.92, rotate: 2, opacity: 0.56 },
+          { x: 84, y: 78, scale: 1.02, rotate: 2, opacity: 0.72 },
+          { x: 68, y: -52, scale: 0.9, rotate: -2, opacity: 0.5 },
+          { x: -96, y: -68, scale: 0.94, rotate: 2, opacity: 0.62 },
+        ]
+        : [
           { x: -190, y: 170, scale: 1.12, rotate: -1, opacity: 0.9 },
           { x: 30, y: 210, scale: 1.02, rotate: 1, opacity: 0.78 },
           { x: 180, y: -70, scale: 1.08, rotate: 3, opacity: 0.86 },
@@ -278,54 +286,53 @@ export default function Home() {
           { x: -260, y: -160, scale: 0.98, rotate: 2, opacity: 0.7 },
         ];
 
-        const heroTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".hero-stage",
-            start: "top top",
-            end: "+=125%",
-            scrub: 1,
-            pin: true,
+      const heroTimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".hero-stage",
+          start: "top top",
+          end: isCompact ? "+=105%" : "+=125%",
+          scrub: 1,
+          pin: true,
+        },
+      });
+
+      heroTimeline
+        .to(
+          ".hero-title",
+          {
+            scale: isCompact ? 0.84 : 0.72,
+            y: isCompact ? -52 : -80,
+            opacity: 0.12,
+            ease: "none",
           },
-        });
+          0,
+        )
+        .to(
+          ".hero-stage .hero-subtitle, .hero-stage .hero-copy, .hero-stage .hero-actions, .hero-stage .hero-microcopy, .hero-stage .scroll-cue",
+          {
+            y: isCompact ? -34 : -52,
+            opacity: 0,
+            filter: "blur(14px)",
+            ease: "none",
+          },
+          0,
+        );
 
-        heroTimeline
-          .to(
-            ".hero-title",
-            {
-              scale: 0.72,
-              y: -80,
-              opacity: 0.12,
-              ease: "none",
-            },
-            0,
-          )
-          .to(
-            ".hero-stage .hero-subtitle, .hero-stage .hero-copy, .hero-stage .hero-actions, .hero-stage .hero-microcopy, .hero-stage .scroll-cue",
-            {
-              y: -52,
-              opacity: 0,
-              filter: "blur(14px)",
-              ease: "none",
-            },
-            0,
-          );
-
-        orbit.forEach((card, index) => {
-          heroTimeline.to(
-            card,
-            {
-              x: orbitTargets[index]?.x ?? 0,
-              y: orbitTargets[index]?.y ?? 0,
-              scale: orbitTargets[index]?.scale ?? 1,
-              rotate: orbitTargets[index]?.rotate ?? 0,
-              opacity: orbitTargets[index]?.opacity ?? 0.8,
-              filter: "blur(0px)",
-              ease: "none",
-            },
-            0,
-          );
-        });
-      }
+      orbit.forEach((card, index) => {
+        heroTimeline.to(
+          card,
+          {
+            x: orbitTargets[index]?.x ?? 0,
+            y: orbitTargets[index]?.y ?? 0,
+            scale: orbitTargets[index]?.scale ?? 1,
+            rotate: orbitTargets[index]?.rotate ?? 0,
+            opacity: orbitTargets[index]?.opacity ?? 0.8,
+            filter: "blur(0px)",
+            ease: "none",
+          },
+          0,
+        );
+      });
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
         gsap.fromTo(
@@ -368,9 +375,14 @@ export default function Home() {
         ".trajectory-track",
       );
 
-      if (trajectoryTrack && window.matchMedia("(min-width: 761px)").matches) {
+      if (trajectoryTrack) {
         const getDistance = () =>
-          Math.max(0, trajectoryTrack.scrollWidth - window.innerWidth + 96);
+          Math.max(
+            0,
+            trajectoryTrack.scrollWidth -
+              window.innerWidth +
+              (isCompact ? 32 : 96),
+          );
 
         gsap.to(trajectoryTrack, {
           x: () => -getDistance(),
@@ -378,7 +390,7 @@ export default function Home() {
           scrollTrigger: {
             trigger: ".trajectory-motion",
             start: "top top",
-            end: () => `+=${getDistance() + 720}`,
+            end: () => `+=${getDistance() + (isCompact ? 420 : 720)}`,
             scrub: 1,
             pin: true,
             invalidateOnRefresh: true,
